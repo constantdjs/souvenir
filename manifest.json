@@ -1,1 +1,11 @@
-
+{
+  "name": "Казачий Мастеровой",
+  "short_name": "Сувенир",
+  "start_url": "/souvenir/",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#1a1a1a",
+  "icons": [
+    { "src": "crests/crest1.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
