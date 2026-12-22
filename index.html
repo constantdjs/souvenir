@@ -6,359 +6,139 @@
     <title>Конструктор сувениров</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #1a1a1a; 
-            color: #fff;
-            overflow-x: hidden;
-        }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a1a; color: #fff; overflow-x: hidden; }
         .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
         h1 { text-align: center; margin-bottom: 20px; font-size: 24px; }
-        
-        .canvas-area {
-            background: #2a2a2a;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 500px;
-            position: relative;
-        }
-        
-        #canvas {
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            touch-action: none;
-        }
-        
-        .controls {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        
-        .catalog {
-            background: #2a2a2a;
-            border-radius: 12px;
-            padding: 15px;
-        }
-        
+        .canvas-area { background: #2a2a2a; border-radius: 12px; padding: 20px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; min-height: 500px; position: relative; }
+        #canvas { background: #fff; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); touch-action: none; }
+        .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .catalog { background: #2a2a2a; border-radius: 12px; padding: 15px; }
         .catalog h3 { margin-bottom: 10px; font-size: 16px; }
-        
-        .items-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-            gap: 10px;
-            max-height: 300px;
-            overflow-y: auto;
-        }
-        
-        .item {
-            aspect-ratio: 1;
-            background: #3a3a3a;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            text-align: center;
-            padding: 5px;
-            transition: all 0.2s;
-            border: 2px solid transparent;
-        }
-        
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; max-height: 300px; overflow-y: auto; }
+        .item { aspect-ratio: 1; background: #3a3a3a; border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; text-align: center; padding: 5px; transition: all 0.2s; border: 2px solid transparent; }
         .item:hover { background: #4a4a4a; }
         .item.selected { border-color: #00ff88; background: #3a4a3a; }
-        
-        .item img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-        
-        .action-buttons {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        
-        button {
-            flex: 1;
-            min-width: 120px;
-            padding: 12px 20px;
-            background: #00ff88;
-            color: #000;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        
+        .item img { max-width: 100%; max-height: 70%; object-fit: contain; }
+        .action-buttons { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        button { flex: 1; min-width: 120px; padding: 12px 20px; background: #00ff88; color: #000; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; transition: all 0.2s; }
         button:hover { background: #00cc6a; }
-        button:disabled { background: #555; cursor: not-allowed; }
-        
-        .text-input {
-            width: 100%;
-            padding: 12px;
-            background: #2a2a2a;
-            border: 2px solid #3a3a3a;
-            border-radius: 8px;
-            color: #fff;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-        
+        .text-input { width: 100%; padding: 12px; background: #2a2a2a; border: 2px solid #3a3a3a; border-radius: 8px; color: #fff; font-size: 14px; margin-bottom: 20px; }
         .text-input:focus { outline: none; border-color: #00ff88; }
-        
-        .instructions {
-            background: #2a2a2a;
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 20px;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        
-        @media (max-width: 768px) {
-            .controls { grid-template-columns: 1fr; }
-            .items-grid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); }
-        }
+        .instructions { background: #2a2a2a; border-radius: 12px; padding: 15px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; }
+        .loading { text-align: center; padding: 20px; color: #888; }
+        @media (max-width: 768px) { .controls { grid-template-columns: 1fr; } .items-grid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); } }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>🎖️ Конструктор сувениров</h1>
-        
         <div class="instructions">
             <strong>Как использовать:</strong><br>
-            1. Выбери герб из каталога слева<br>
-            2. Выбери солдатика из каталога справа<br>
-            3. Перетаскивай солдатика пальцем/мышкой<br>
-            4. Используй кнопки для зума и поворота<br>
-            5. Добавь текст гравировки (необязательно)<br>
-            6. Скачай готовый сувенир
+            1. Выбери герб слева · 2. Выбери солдатика справа · 3. Таскай его пальцем/мышкой · 4. Зум и поворот кнопками · 5. Текст гравировки · 6. Скачай PNG
         </div>
-        
-        <input type="text" class="text-input" id="engraving" placeholder="Текст гравировки (имя, дата...)">
-        
+        <input type="text" class="text-input" id="engraving" placeholder="Текст гравировки (имя, дата...)" oninput="render()">
         <div class="action-buttons">
-            <button onclick="zoomIn()">🔍+ Увеличить</button>
-            <button onclick="zoomOut()">🔍- Уменьшить</button>
-            <button onclick="rotateLeft()">↺ Повернуть</button>
-            <button onclick="rotateRight()">↻ Повернуть</button>
-            <button onclick="resetFigure()">⟲ Сбросить</button>
+            <button onclick="zoomIn()">🔍+ Больше</button>
+            <button onclick="zoomOut()">🔍- Меньше</button>
+            <button onclick="rotateLeft()">↺ Влево</button>
+            <button onclick="rotateRight()">↻ Вправо</button>
+            <button onclick="resetFigure()">⟲ Сброс</button>
             <button onclick="exportPNG()">💾 Скачать PNG</button>
         </div>
-        
-        <div class="canvas-area">
-            <canvas id="canvas" width="600" height="800"></canvas>
-        </div>
-        
+        <div class="canvas-area"><canvas id="canvas" width="600" height="800"></canvas></div>
         <div class="controls">
-            <div class="catalog">
-                <h3>🛡️ Гербы (выбрано: <span id="selectedCrest">-</span>)</h3>
-                <div class="items-grid" id="crestsGrid"></div>
-            </div>
-            
-            <div class="catalog">
-                <h3>🎖️ Солдатики (выбрано: <span id="selectedFigure">-</span>)</h3>
-                <div class="items-grid" id="figuresGrid"></div>
-            </div>
+            <div class="catalog"><h3>🛡️ Гербы (выбрано: <span id="selectedCrest">-</span>)</h3><div class="items-grid" id="crestsGrid"><div class="loading">Загрузка...</div></div></div>
+            <div class="catalog"><h3>🎖️ Солдатики (выбрано: <span id="selectedFigure">-</span>)</h3><div class="items-grid" id="figuresGrid"><div class="loading">Загрузка...</div></div></div>
         </div>
     </div>
+<script>
+    const REPO = 'constantdjs/souvenir';
+    const BRANCH = 'main';
+    const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`;
+    let crests = [], figures = [];
+    let selectedCrest = null, selectedFigure = null;
+    let figureTransform = { x: 300, y: 500, scale: 1, rotation: 0 };
+    let isDragging = false, dragStart = { x: 0, y: 0 };
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
 
-    <script>
-        // КОЛИЧЕСТВО ФАЙЛОВ — поменяй если у тебя не 90
-        const TOTAL_ITEMS = 90;
-        
-        // Генерация каталога гербов
-        const crests = [];
-        for (let i = 1; i <= TOTAL_ITEMS; i++) {
-            crests.push({ id: i, name: 'Герб ' + i, src: 'crests/crest' + i + '.png' });
+    async function listFiles(folder) {
+        const url = folder ? `https://api.github.com/repos/${REPO}/contents/${folder}?ref=${BRANCH}`
+                           : `https://api.github.com/repos/${REPO}/contents?ref=${BRANCH}`;
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            if (!Array.isArray(data)) return [];
+            return data.filter(f => f.type === 'file' && /\.(png|jpe?g|webp)$/i.test(f.name));
+        } catch(e) { return []; }
+    }
+
+    function toObj(f) {
+        return { name: f.name.replace(/\.[^.]+$/, ''), src: RAW + f.path };
+    }
+
+    async function init() {
+        const root = await listFiles('');
+        const cFolder = await listFiles('crests');
+        const fFolder = await listFiles('figures');
+        const all = [...root, ...cFolder, ...fFolder];
+        crests = all.filter(f => /^crest/i.test(f.name)).map(toObj)
+                    .sort((a,b) => a.name.localeCompare(b.name, 'ru', {numeric:true}));
+        figures = all.filter(f => /^figure/i.test(f.name)).map(toObj)
+                     .sort((a,b) => a.name.localeCompare(b.name, 'ru', {numeric:true}));
+        populateCatalogs(); render();
+    }
+
+    function loadImage(src) {
+        return new Promise((resolve, reject) => {
+            const img = new Image(); img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img); img.onerror = reject; img.src = src;
+        });
+    }
+
+    async function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (selectedCrest) { try { const img = await loadImage(selectedCrest.src); ctx.drawImage(img, 100, 50, 400, 500); } catch(e) {} }
+        if (selectedFigure) {
+            try {
+                const img = await loadImage(selectedFigure.src);
+                ctx.save(); ctx.translate(figureTransform.x, figureTransform.y);
+                ctx.rotate(figureTransform.rotation * Math.PI / 180); ctx.scale(figureTransform.scale, figureTransform.scale);
+                ctx.drawImage(img, -100, -200, 200, 400); ctx.restore();
+            } catch(e) {}
         }
-        
-        // Генерация каталога солдатиков
-        const figures = [];
-        for (let i = 1; i <= TOTAL_ITEMS; i++) {
-            figures.push({ id: i, name: 'Солдат ' + i, src: 'figures/figure' + i + '.png' });
-        }
-        
-        let selectedCrest = null;
-        let selectedFigure = null;
-        let figureTransform = { x: 300, y: 500, scale: 1, rotation: 0 };
-        let isDragging = false;
-        let dragStart = { x: 0, y: 0 };
-        
-        const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
-        
-        // Загрузка изображений
-        function loadImage(src) {
-            return new Promise((resolve, reject) => {
-                const img = new Image();
-                img.onload = () => resolve(img);
-                img.onerror = reject;
-                img.src = src;
-            });
-        }
-        
-        // Рендер canvas
-        async function render() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            
-            if (selectedCrest) {
-                try {
-                    const crestImg = await loadImage(selectedCrest.src);
-                    ctx.drawImage(crestImg, 100, 50, 400, 500);
-                } catch(e) {
-                    console.log('Не удалось загрузить герб:', selectedCrest.src);
-                }
-            }
-            
-            if (selectedFigure) {
-                try {
-                    const figureImg = await loadImage(selectedFigure.src);
-                    ctx.save();
-                    ctx.translate(figureTransform.x, figureTransform.y);
-                    ctx.rotate(figureTransform.rotation * Math.PI / 180);
-                    ctx.scale(figureTransform.scale, figureTransform.scale);
-                    ctx.drawImage(figureImg, -50, -100, 100, 200);
-                    ctx.restore();
-                } catch(e) {
-                    console.log('Не удалось загрузить солдатика:', selectedFigure.src);
-                }
-            }
-            
-            const engraving = document.getElementById('engraving').value;
-            if (engraving) {
-                ctx.fillStyle = '#000';
-                ctx.font = 'bold 24px Arial';
-                ctx.textAlign = 'center';
-                ctx.fillText(engraving, canvas.width / 2, 750);
-            }
-        }
-        
-        // Заполнение каталогов
-        function populateCatalogs() {
-            const crestsGrid = document.getElementById('crestsGrid');
-            const figuresGrid = document.getElementById('figuresGrid');
-            
-            crests.forEach(crest => {
-                const div = document.createElement('div');
-                div.className = 'item';
-                div.innerHTML = `<img src="${crest.src}" alt="${crest.name}" onerror="this.style.display='none'"><br>${crest.name}`;
-                div.onclick = () => selectCrest(crest, div);
-                crestsGrid.appendChild(div);
-            });
-            
-            figures.forEach(figure => {
-                const div = document.createElement('div');
-                div.className = 'item';
-                div.innerHTML = `<img src="${figure.src}" alt="${figure.name}" onerror="this.style.display='none'"><br>${figure.name}`;
-                div.onclick = () => selectFigure(figure, div);
-                figuresGrid.appendChild(div);
-            });
-        }
-        
-        function selectCrest(crest, element) {
-            selectedCrest = crest;
-            document.querySelectorAll('#crestsGrid .item').forEach(el => el.classList.remove('selected'));
-            element.classList.add('selected');
-            document.getElementById('selectedCrest').textContent = crest.name;
-            render();
-        }
-        
-        function selectFigure(figure, element) {
-            selectedFigure = figure;
-            document.querySelectorAll('#figuresGrid .item').forEach(el => el.classList.remove('selected'));
-            element.classList.add('selected');
-            document.getElementById('selectedFigure').textContent = figure.name;
-            render();
-        }
-        
-        // Жесты
-        canvas.addEventListener('mousedown', startDrag);
-        canvas.addEventListener('mousemove', drag);
-        canvas.addEventListener('mouseup', endDrag);
-        canvas.addEventListener('touchstart', startDrag);
-        canvas.addEventListener('touchmove', drag);
-        canvas.addEventListener('touchend', endDrag);
-        
-        function startDrag(e) {
-            isDragging = true;
-            const pos = getPos(e);
-            dragStart = { x: pos.x - figureTransform.x, y: pos.y - figureTransform.y };
-        }
-        
-        function drag(e) {
-            if (!isDragging) return;
-            e.preventDefault();
-            const pos = getPos(e);
-            figureTransform.x = pos.x - dragStart.x;
-            figureTransform.y = pos.y - dragStart.y;
-            render();
-        }
-        
-        function endDrag() {
-            isDragging = false;
-        }
-        
-        function getPos(e) {
-            const rect = canvas.getBoundingClientRect();
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            return {
-                x: (clientX - rect.left) * (canvas.width / rect.width),
-                y: (clientY - rect.top) * (canvas.height / rect.height)
-            };
-        }
-        
-        // Кнопки управления
-        function zoomIn() {
-            figureTransform.scale *= 1.2;
-            render();
-        }
-        
-        function zoomOut() {
-            figureTransform.scale /= 1.2;
-            render();
-        }
-        
-        function rotateLeft() {
-            figureTransform.rotation -= 15;
-            render();
-        }
-        
-        function rotateRight() {
-            figureTransform.rotation += 15;
-            render();
-        }
-        
-        function resetFigure() {
-            figureTransform = { x: 300, y: 500, scale: 1, rotation: 0 };
-            render();
-        }
-        
-        function exportPNG() {
-            const link = document.createElement('a');
-            link.download = 'souvenir.png';
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        }
-        
-        // Инициализация
-        populateCatalogs();
-        render();
-    </script>
+        const engraving = document.getElementById('engraving').value;
+        if (engraving) { ctx.fillStyle = '#000'; ctx.font = 'bold 24px Arial'; ctx.textAlign = 'center'; ctx.fillText(engraving, canvas.width / 2, 760); }
+    }
+
+    function populateCatalogs() {
+        const cg = document.getElementById('crestsGrid');
+        const fg = document.getElementById('figuresGrid');
+        cg.innerHTML = ''; fg.innerHTML = '';
+        crests.forEach(c => { const d = document.createElement('div'); d.className = 'item'; d.innerHTML = `<img src="${c.src}" alt="${c.name}" onerror="this.style.display='none'"><span>${c.name}</span>`; d.onclick = () => selectCrest(c, d); cg.appendChild(d); });
+        figures.forEach(f => { const d = document.createElement('div'); d.className = 'item'; d.innerHTML = `<img src="${f.src}" alt="${f.name}" onerror="this.style.display='none'"><span>${f.name}</span>`; d.onclick = () => selectFigure(f, d); fg.appendChild(d); });
+    }
+
+    function selectCrest(c, el) { selectedCrest = c; document.querySelectorAll('#crestsGrid .item').forEach(e => e.classList.remove('selected')); el.classList.add('selected'); document.getElementById('selectedCrest').textContent = c.name; render(); }
+    function selectFigure(f, el) { selectedFigure = f; document.querySelectorAll('#figuresGrid .item').forEach(e => e.classList.remove('selected')); el.classList.add('selected'); document.getElementById('selectedFigure').textContent = f.name; render(); }
+
+    canvas.addEventListener('mousedown', startDrag); canvas.addEventListener('mousemove', drag);
+    canvas.addEventListener('mouseup', endDrag); canvas.addEventListener('touchstart', startDrag);
+    canvas.addEventListener('touchmove', drag); canvas.addEventListener('touchend', endDrag);
+    function startDrag(e) { isDragging = true; const p = getPos(e); dragStart = { x: p.x - figureTransform.x, y: p.y - figureTransform.y }; }
+    function drag(e) { if (!isDragging) return; e.preventDefault(); const p = getPos(e); figureTransform.x = p.x - dragStart.x; figureTransform.y = p.y - dragStart.y; render(); }
+    function endDrag() { isDragging = false; }
+    function getPos(e) { const r = canvas.getBoundingClientRect(); const cx = e.touches ? e.touches[0].clientX : e.clientX; const cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) }; }
+
+    function zoomIn() { figureTransform.scale *= 1.2; render(); }
+    function zoomOut() { figureTransform.scale /= 1.2; render(); }
+    function rotateLeft() { figureTransform.rotation -= 15; render(); }
+    function rotateRight() { figureTransform.rotation += 15; render(); }
+    function resetFigure() { figureTransform = { x: 300, y: 500, scale: 1, rotation: 0 }; render(); }
+    function exportPNG() { const l = document.createElement('a'); l.download = 'souvenir.png'; l.href = canvas.toDataURL('image/png'); l.click(); }
+
+    init();
+</script>
 </body>
 </html>
